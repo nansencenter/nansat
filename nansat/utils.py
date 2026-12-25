@@ -31,7 +31,6 @@ else:
         matplotlib.use('Agg')
     from matplotlib.colors import LinearSegmentedColormap
     from matplotlib.colors import hex2color
-    from matplotlib import cm
 
 import numpy as np
 
@@ -126,10 +125,7 @@ def register_colormaps():
     if MATPLOTLIB_IS_INSTALLED:
         for name, colormap in colormaps.items():
             if name not in matplotlib.colormaps:
-                if 'register' in dir(cm):
-                    cm.register(LinearSegmentedColormap(name, colormap, 256), name=name)
-                elif 'register_cmap' in dir(cm):
-                    cm.register_cmap(cmap=LinearSegmentedColormap(name, colormap, 256))
+                matplotlib.colormaps.register(LinearSegmentedColormap(name, colormap, 256))
 
 def initial_bearing(lon1, lat1, lon2, lat2):
         """Initial bearing when traversing from point1 (lon1, lat1)
